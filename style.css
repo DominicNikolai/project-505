@@ -5,9 +5,9 @@
 @layer intro {
   details:nth-of-type(3) {
     animation:
-      slide .75s 0.5s both var(--bounce),
-      start .6s 1.05s var(--bounce) both,
-      color-in .6s 1.25s var(--bounce) both;
+      slide 0.75s 0.5s both var(--bounce),
+      start 0.6s 1.05s var(--bounce) both,
+      color-in 0.6s 1.25s var(--bounce) both;
   }
   details:nth-of-type(1),
   details:nth-of-type(2) {
@@ -32,10 +32,10 @@
     --from-scale: 1;
     --from-x: 35%;
     animation:
-      start .6s calc(1.05s + (var(--index) * 0.08s)) var(--bounce) both,
-      fade-in .6s calc(1.05s + (var(--index) * 0.08s)) var(--bounce) both,
-      slide .6s calc(1.05s + (var(--index) * 0.08s)) var(--bounce) both,
-      color-in .6s calc(1.25s + (var(--index) * 0.08s)) var(--bounce) both;
+      start 0.6s calc(1.05s + (var(--index) * 0.08s)) var(--bounce) both,
+      fade-in 0.6s calc(1.05s + (var(--index) * 0.08s)) var(--bounce) both,
+      slide 0.6s calc(1.05s + (var(--index) * 0.08s)) var(--bounce) both,
+      color-in 0.6s calc(1.25s + (var(--index) * 0.08s)) var(--bounce) both;
   }
   @keyframes slide {
     0% {
@@ -63,39 +63,73 @@
   /* this is for the debug... */
   [data-debug='true'] {
     section:not(:has([open])) .column:last-of-type div:first-of-type,
-    section:has(details:nth-of-type(1)[open]) .column:last-of-type div:nth-of-type(2),
-    section:has(details:nth-of-type(2)[open]) .column:last-of-type div:nth-of-type(3),
-    section:has(details:nth-of-type(3)[open]) .column:last-of-type div:nth-of-type(4),
-    section:has(details:nth-of-type(4)[open]) .column:last-of-type div:nth-of-type(5),
-    section:has(details:nth-of-type(5)[open]) .column:last-of-type div:nth-of-type(6) {
+    section:has(details:nth-of-type(1)[open])
+      .column:last-of-type
+      div:nth-of-type(2),
+    section:has(details:nth-of-type(2)[open])
+      .column:last-of-type
+      div:nth-of-type(3),
+    section:has(details:nth-of-type(3)[open])
+      .column:last-of-type
+      div:nth-of-type(4),
+    section:has(details:nth-of-type(4)[open])
+      .column:last-of-type
+      div:nth-of-type(5),
+    section:has(details:nth-of-type(5)[open])
+      .column:last-of-type
+      div:nth-of-type(6) {
       outline: 4px dashed hotpink;
     }
 
-    section:not(:has(details:nth-of-type(1)[open])) .column:last-of-type .img-block:nth-of-type(2),
-  section:not(:has(details:nth-of-type(2)[open])) .column:last-of-type .img-block:nth-of-type(3) {
-    .img-wrapper {
-      opacity: 0.75;
+    section:not(:has(details:nth-of-type(1)[open]))
+      .column:last-of-type
+      .img-block:nth-of-type(2),
+    section:not(:has(details:nth-of-type(2)[open]))
+      .column:last-of-type
+      .img-block:nth-of-type(3) {
+      .img-wrapper {
+        opacity: 0.75;
+      }
     }
-  }
-    
-    
-    
+
     section:has([open]) .column:last-of-type div:first-of-type,
-    section:not(:has(details:nth-of-type(1)[open])) .column:last-of-type div:nth-of-type(2),
-    section:not(:has(details:nth-of-type(2)[open])) .column:last-of-type div:nth-of-type(3),
-    section:not(:has(details:nth-of-type(3)[open])) .column:last-of-type div:nth-of-type(4),
-    section:not(:has(details:nth-of-type(4)[open])) .column:last-of-type div:nth-of-type(5),
-    section:not(:has(details:nth-of-type(5)[open])) .column:last-of-type div:nth-of-type(6) {
+    section:not(:has(details:nth-of-type(1)[open]))
+      .column:last-of-type
+      div:nth-of-type(2),
+    section:not(:has(details:nth-of-type(2)[open]))
+      .column:last-of-type
+      div:nth-of-type(3),
+    section:not(:has(details:nth-of-type(3)[open]))
+      .column:last-of-type
+      div:nth-of-type(4),
+    section:not(:has(details:nth-of-type(4)[open]))
+      .column:last-of-type
+      div:nth-of-type(5),
+    section:not(:has(details:nth-of-type(5)[open]))
+      .column:last-of-type
+      div:nth-of-type(6) {
       outline: 4px dashed green;
     }
     section .column:first-of-type {
-      background: repeating-linear-gradient(45deg, hsl(140 100% 50% / 0.5) 0 1px, #0000 1px 6px);
+      background: repeating-linear-gradient(
+        45deg,
+        hsl(140 100% 50% / 0.5) 0 1px,
+        #0000 1px 6px
+      );
     }
     section .column:last-of-type {
-      background: repeating-linear-gradient(45deg, hsl(280 90% 50% / 0.5) 0 1px, #0000 1px 6px);
+      background: repeating-linear-gradient(
+        45deg,
+        hsl(280 90% 50% / 0.5) 0 1px,
+        #0000 1px 6px
+      );
     }
     section .column:last-of-type img {
-      background: repeating-linear-gradient(-45deg, hsl(210 90% 50% / 0.35) 0 1px, #0000 1px 6px);
+      background: repeating-linear-gradient(
+        -45deg,
+        hsl(210 90% 50% / 0.35) 0 1px,
+        #0000 1px 6px
+      );
     }
     section .column:last-of-type div {
       outline: 2px dashed red;
@@ -118,10 +152,7 @@
 }
 
 @layer controls {
-
-
   [data-action] {
-
     display: grid;
     place-items: center;
     width: 36px;
@@ -135,40 +166,40 @@
     transition-duration: 0.26s;
     transition-timing-function: var(--ease);
     z-index: 20;
-  
+
     &:hover {
       background: var(--hover-background);
     }
-  
+
     &::after {
       content: '';
       position: absolute;
       inset: -4px;
     }
-  
+
     svg {
       width: 22px;
       color: #fff;
       stroke-width: 3;
     }
   }
-  [data-action=next],
-  [data-action=previous] {
+  [data-action='next'],
+  [data-action='previous'] {
     position: absolute;
     top: 50%;
     left: 1rem;
   }
-  [data-action=previous] {
+  [data-action='previous'] {
     translate: 0 -150%;
   }
-  [data-action=next] {
+  [data-action='next'] {
     translate: 0 50%;
 
     svg {
       rotate: 180deg;
     }
   }
-  [data-action=exit] {
+  [data-action='exit'] {
     position: absolute;
     right: 1rem;
     top: 1rem;
@@ -190,12 +221,14 @@
     overflow-x: hidden;
     --distance: 15%;
   }
-  
+
   section .img-wrapper {
     display: inline-block;
     transform: translateX(0);
-    transition-duration: calc(var(--speed) * 0), calc(var(--speed) * 0.65), calc(var(--speed) * 0.65);
-    transition-duration: calc(var(--speed) * 0), calc(var(--speed) * 0.35), calc(var(--speed) * 1.15);
+    transition-duration:
+      calc(var(--speed) * 0), calc(var(--speed) * 0.65), calc(var(--speed) * 0.65);
+    transition-duration:
+      calc(var(--speed) * 0), calc(var(--speed) * 0.35), calc(var(--speed) * 1.15);
     transition-timing-function: var(--ease), var(--ease), var(--bounce);
     transform-origin: 100% 150%;
     transition-property: transform, opacity, scale;
@@ -205,12 +238,14 @@
     /* z-index: 2; */
   }
   /* translation only translates when we've opened up the "details"  */
-  section[data-checking-details=true] .img-wrapper {
+  section[data-checking-details='true'] .img-wrapper {
     transform-origin: 50% 100%;
     transition-timing-function: var(--ease);
-    transition-duration: calc(var(--speed) * 0.6), calc(var(--speed) * 0.25), calc(var(--speed) * 0.65);
+    transition-duration:
+      calc(var(--speed) * 0.6), calc(var(--speed) * 0.25),
+      calc(var(--speed) * 0.65);
   }
-  
+
   section .img-block:nth-of-type(1) {
     z-index: 10;
   }
@@ -218,27 +253,41 @@
   section .img-block:nth-of-type(1) .img-wrapper {
     transform-origin: 50% 50%;
     transition-property: translate, opacity, scale;
-    transition-duration: calc(var(--speed) * .4), calc(var(--speed) * 0.35), calc(var(--speed) * 1.15);
+    transition-duration:
+      calc(var(--speed) * 0.4), calc(var(--speed) * 0.35),
+      calc(var(--speed) * 1.15);
     transition-timing-function: ease-in, var(--ease), var(--bounce);
   }
   /* this is the closed states so offset to the right */
   /* section:not(:has([open])) .column:last-of-type .img-block:first-of-type, */
-  section:has(details:nth-of-type(1)[open]) .column:last-of-type .img-block:nth-of-type(2),
-  section:has(details:nth-of-type(2)[open]) .column:last-of-type .img-block:nth-of-type(3),
-  section:has(details:nth-of-type(3)[open]) .column:last-of-type .img-block:nth-of-type(4),
-  section:has(details:nth-of-type(4)[open]) .column:last-of-type .img-block:nth-of-type(5),
-  section:has(details:nth-of-type(5)[open]) .column:last-of-type .img-block:nth-of-type(6) {
+  section:has(details:nth-of-type(1)[open])
+    .column:last-of-type
+    .img-block:nth-of-type(2),
+  section:has(details:nth-of-type(2)[open])
+    .column:last-of-type
+    .img-block:nth-of-type(3),
+  section:has(details:nth-of-type(3)[open])
+    .column:last-of-type
+    .img-block:nth-of-type(4),
+  section:has(details:nth-of-type(4)[open])
+    .column:last-of-type
+    .img-block:nth-of-type(5),
+  section:has(details:nth-of-type(5)[open])
+    .column:last-of-type
+    .img-block:nth-of-type(6) {
     translate: var(--distance) 0;
     z-index: 2;
-    
+
     .img-wrapper {
-      transform: translateX(calc(var(--distance) * -1)); 
+      transform: translateX(calc(var(--distance) * -1));
       transition-delay: calc(var(--speed) * 0.2);
     }
   }
-  
+
   /* first one is a special case */
-  section:not(:has([open])) div.column:nth-of-type(2)  div.img-block:first-of-type {
+  section:not(:has([open]))
+    div.column:nth-of-type(2)
+    div.img-block:first-of-type {
     translate: 0 0;
 
     .img-wrapper {
@@ -250,11 +299,21 @@
   /* this is for the default state */
   /* section:has([open]) .column:last-of-type .img-block:first-of-type, */
   /* this is the default non translated state before opening, requires different easing */
-  section:not(:has(details:nth-of-type(1)[open])) .column:last-of-type .img-block:nth-of-type(2),
-  section:not(:has(details:nth-of-type(2)[open])) .column:last-of-type .img-block:nth-of-type(3),
-  section:not(:has(details:nth-of-type(3)[open])) .column:last-of-type .img-block:nth-of-type(4),
-  section:not(:has(details:nth-of-type(4)[open])) .column:last-of-type .img-block:nth-of-type(5),
-  section:not(:has(details:nth-of-type(5)[open])) .column:last-of-type .img-block:nth-of-type(6) {
+  section:not(:has(details:nth-of-type(1)[open]))
+    .column:last-of-type
+    .img-block:nth-of-type(2),
+  section:not(:has(details:nth-of-type(2)[open]))
+    .column:last-of-type
+    .img-block:nth-of-type(3),
+  section:not(:has(details:nth-of-type(3)[open]))
+    .column:last-of-type
+    .img-block:nth-of-type(4),
+  section:not(:has(details:nth-of-type(4)[open]))
+    .column:last-of-type
+    .img-block:nth-of-type(5),
+  section:not(:has(details:nth-of-type(5)[open]))
+    .column:last-of-type
+    .img-block:nth-of-type(6) {
     .img-wrapper {
       transition-property: translate, opacity, scale;
       transition-timing-function: ease-in, ease-out, ease-in;
@@ -272,12 +331,22 @@
   .img-block:nth-of-type(2) .img-wrapper img {
     object-position: right;
   }
-  section[data-checking-details=true] {
-    &:not(:has(details:nth-of-type(1)[open])) .column:last-of-type .img-block:nth-of-type(2),
-    &:not(:has(details:nth-of-type(2)[open])) .column:last-of-type .img-block:nth-of-type(3),
-    &:not(:has(details:nth-of-type(3)[open])) .column:last-of-type .img-block:nth-of-type(4),
-    &:not(:has(details:nth-of-type(4)[open])) .column:last-of-type .img-block:nth-of-type(5),
-    &:not(:has(details:nth-of-type(5)[open])) .column:last-of-type .img-block:nth-of-type(6) {
+  section[data-checking-details='true'] {
+    &:not(:has(details:nth-of-type(1)[open]))
+      .column:last-of-type
+      .img-block:nth-of-type(2),
+    &:not(:has(details:nth-of-type(2)[open]))
+      .column:last-of-type
+      .img-block:nth-of-type(3),
+    &:not(:has(details:nth-of-type(3)[open]))
+      .column:last-of-type
+      .img-block:nth-of-type(4),
+    &:not(:has(details:nth-of-type(4)[open]))
+      .column:last-of-type
+      .img-block:nth-of-type(5),
+    &:not(:has(details:nth-of-type(5)[open]))
+      .column:last-of-type
+      .img-block:nth-of-type(6) {
       .img-wrapper {
         transform-origin: 50% 100%;
         /* transition-property: translate, opacity, scale;
@@ -289,7 +358,7 @@
         opacity: 0; */
         /* z-index: 1; */
       }
-    } 
+    }
   }
   /* first one is a special case again */
   section:has([open]) .column:last-of-type .img-block:first-of-type {
@@ -304,16 +373,25 @@
 
 @layer demo {
   :root {
-    --ease: cubic-bezier(.42,0,.58,1);
-    --bounce:linear(
-      0 0%, 0.4214 6.61%, 0.5762 9.59%,
-      0.7047 12.55%, 0.8115 15.61%,
-      0.8964 18.78%, 0.9614 22.13%,
-      1.0078 25.74%, 1.0282 28.18%,
-      1.0422 30.82%, 1.0503 33.7%,
-      1.0527 36.95%, 1.0468 42.53%,
-      1.015 58.45%, 1.0045 67.2%,
-      0.9987 80.44%, 1 100%
+    --ease: cubic-bezier(0.42, 0, 0.58, 1);
+    --bounce: linear(
+      0 0%,
+      0.4214 6.61%,
+      0.5762 9.59%,
+      0.7047 12.55%,
+      0.8115 15.61%,
+      0.8964 18.78%,
+      0.9614 22.13%,
+      1.0078 25.74%,
+      1.0282 28.18%,
+      1.0422 30.82%,
+      1.0503 33.7%,
+      1.0527 36.95%,
+      1.0468 42.53%,
+      1.015 58.45%,
+      1.0045 67.2%,
+      0.9987 80.44%,
+      1 100%
     );
     /* --bounce: var(--ease); */
     --speed: 0.5s;
@@ -340,16 +418,16 @@
     background: light-dark(#fff, #000);
     border: 2px solid color-mix(in oklch, canvasText, canvas 80%);
     container-type: inline-size;
-    
+
     /* &[data-checking-details=true] {
       background: red;
       } */
-      
-      [data-action] {
-        position: absolute;
-      }
+
+    [data-action] {
+      position: absolute;
     }
-    
+  }
+
   .column:first-of-type {
     padding-left: 4rem;
     display: grid;
@@ -357,7 +435,7 @@
     width: var(--width);
     place-items: center;
     justify-items: start;
-    gap: .5rem;
+    gap: 0.5rem;
     z-index: 20;
     flex: 1 0 var(--width);
   }
@@ -369,10 +447,9 @@
     display: grid;
     grid-auto-flow: row;
     place-items: center;
-    gap: .675rem;
+    gap: 0.675rem;
     pointer-events: none;
   }
-
 
   .column:last-of-type .img-block {
     position: absolute;
@@ -382,7 +459,7 @@
       width: 100%;
       object-fit: cover;
       height: 100%;
-      
+
       img {
         position: absolute;
         top: 0;
@@ -392,11 +469,10 @@
         height: 100%;
         width: 100cqw;
         object-fit: cover;
-        
       }
     }
   }
-  
+
   summary {
     display: inline-flex;
     gap: 0.5rem;
@@ -417,52 +493,54 @@
 
     outline-color: canvasText;
 
-    
     svg {
       width: 24px;
       aspect-ratio: 1;
     }
   }
-  
+
   [open] summary {
     opacity: 0;
     pointer-events: none;
     transition-delay: 0s;
     width: var(--width);
   }
-  
+
   details {
     display: inline-block;
     border-radius: calc(var(--sizing) * 0.5);
     overflow: hidden;
     min-height: var(--sizing);
-    background:var(--background);
+    background: var(--background);
     backdrop-filter: blur(20px) saturate(180%);
     color: #fff;
-    transition: background 0.2s var(--ease);;
+    transition: background 0.2s var(--ease);
 
     &:hover:not([open]) {
       background: var(--hover-background);
     }
   }
-  
+
   summary:marker {
     opacity: 0;
   }
-  
+
   details::details-content {
     opacity: 0;
     transition-property: content-visibility, height, width, opacity;
-    transition-duration: var(--speed), calc(var(--speed) * 1.6), calc(var(--speed) * 1.6), calc(var(--speed) * 0.5);
+    transition-duration:
+      var(--speed), calc(var(--speed) * 1.6), calc(var(--speed) * 1.6),
+      calc(var(--speed) * 0.5);
     transition-behavior: allow-discrete;
-    transition-timing-function: var(--ease), var(--bounce), var(--bounce), var(--ease);
+    transition-timing-function:
+      var(--ease), var(--bounce), var(--bounce), var(--ease);
     overflow: visible;
     height: var(--sizing);
     margin-top: calc(var(--sizing) * -1);
     width: 120px;
     min-height: var(--sizing);
   }
-  
+
   [open]::details-content {
     height: fit-content;
     width: var(--width);
@@ -473,19 +551,18 @@
     width: var(--width);
     min-height: var(--sizing);
   }
-  
+
   details,
   details::details-content {
     interpolate-size: allow-keywords;
   }
-  
+
   p {
     margin: 0;
     width: var(--width);
     padding: 1.5rem;
     display: inline-block;
   }
-  
 }
 
 @layer base {
@@ -542,8 +619,9 @@
     display: grid;
     place-items: center;
     min-height: 100vh;
-    font-family: 'SF Pro Text', 'SF Pro Icons', 'AOS Icons', 'Helvetica Neue',
-      Helvetica, Arial, sans-serif, system-ui;
+    font-family:
+      'SF Pro Text', 'SF Pro Icons', 'AOS Icons', 'Helvetica Neue', Helvetica,
+      Arial, sans-serif, system-ui;
   }
 
   body::before {
@@ -553,11 +631,8 @@
     height: 100vh;
     width: 100vw;
     position: fixed;
-    background: linear-gradient(
-          90deg,
-          var(--line) 1px,
-          transparent 1px var(--size)
-        )
+    background:
+      linear-gradient(90deg, var(--line) 1px, transparent 1px var(--size))
         calc(var(--size) * 0.36) 50% / var(--size) var(--size),
       linear-gradient(var(--line) 1px, transparent 1px var(--size)) 0%
         calc(var(--size) * 0.32) / var(--size) var(--size);
