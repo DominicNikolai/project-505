@@ -128,7 +128,6 @@ exitButton?.addEventListener('click', () => {
 // the nuance here is that you only want to set open after something has become open
 // default will be that we are in off state until something is open
 const syncState = async () => {
-  // if (inactive) {
   if (!section.matches(':has([open])')) {
     section.dataset.checkingDetails = false;
   } else {
